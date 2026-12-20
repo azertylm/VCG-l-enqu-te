@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where([data-ab-theme="nuit"], [data-ab-theme="nuit"] *));
 
 @layer base {
   html {

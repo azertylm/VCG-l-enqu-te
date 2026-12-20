@@ -9,7 +9,6 @@ import {
   List,
   X,
 } from 'lucide-react';
-import { AlphabetteHeader } from './components/AlphabetteHeader';
 import { Tab1Overview } from './components/tabs/Tab1Overview';
 import { Tab2Cassini } from './components/tabs/Tab2Cassini';
 import { Tab3Sparc } from './components/tabs/Tab3Sparc';
@@ -20,25 +19,6 @@ import { Tab7BayesianGlossary } from './components/tabs/Tab7BayesianGlossary';
 import { ReadingMode, TABS, TabId } from './data/vcgData';
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    try {
-      const saved = localStorage.getItem('vcg_enquete_theme');
-      if (saved === 'nuit') return true;
-      if (saved === 'jour') return false;
-      return false;
-    } catch {
-      return false;
-    }
-  });
-
-  const [bigMode, setBigMode] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('vcg_enquete_big') === 'true';
-    } catch {
-      return false;
-    }
-  });
-
   const [readingMode, setReadingMode] = useState<ReadingMode>(() => {
     try {
       const saved = localStorage.getItem('vcg_enquete_reading_mode');
@@ -50,28 +30,6 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [compactMenuOpen, setCompactMenuOpen] = useState<boolean>(false);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    try {
-      localStorage.setItem('vcg_enquete_theme', darkMode ? 'nuit' : 'jour');
-    } catch {
-      // ignore
-    }
-  }, [darkMode]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('vcg_enquete_big', String(bigMode));
-    } catch {
-      // ignore
-    }
-  }, [bigMode]);
 
   useEffect(() => {
     try {
@@ -94,23 +52,8 @@ export default function App() {
   return (
     <div
       id="top"
-      className={`min-h-screen flex flex-col bg-slate-50 dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 transition-colors ${
-        bigMode ? 'vcg-big-mode' : ''
-      }`}
+      className={`min-h-screen flex flex-col bg-slate-50 dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 transition-colors`}
     >
-      {/* DOUBLE BARRE ALPHABETTE FIXE (PX FIXES, ISOLÉE DU MODE BIG) */}
-      <AlphabetteHeader
-        darkMode={darkMode}
-        onToggleDarkMode={() => setDarkMode((d) => !d)}
-        bigMode={bigMode}
-        onToggleBigMode={() => setBigMode((b) => !b)}
-        onEnableSimpleMode={() => {
-          setBigMode(true);
-          setReadingMode('public');
-        }}
-        onGoHome={() => handleSelectTab('overview')}
-      />
-
       {/* CONTENEUR PRINCIPAL */}
       <div className="vcg-main-content flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
         {/* Bandeau de transparence discret mais visible dès l'ouverture */}
