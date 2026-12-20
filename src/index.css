@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-size: 16px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* BIG mode scales main reading content cleanly while leaving the fixed-px Alphabette Double Bar untouched */
+.vcg-main-content {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.vcg-big-mode .vcg-main-content {
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.vcg-big-mode .vcg-main-content .vcg-scale-sm {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.vcg-big-mode .vcg-main-content .vcg-scale-xs {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.vcg-big-mode .vcg-main-content h1 {
+  font-size: 2rem;
+}
+
+.vcg-big-mode .vcg-main-content h2 {
+  font-size: 1.65rem;
+}
+
+.vcg-big-mode .vcg-main-content h3 {
+  font-size: 1.35rem;
+}
+
+/* Hide scrollbars on horizontal tab strip while preserving smooth touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dark mode optical legibility */
+.dark body {
+  letter-spacing: 0.008em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
