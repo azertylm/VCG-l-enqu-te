@@ -86,3 +86,23 @@
     color: #0f172a !important;
   }
 }
+
+/* Cibles tactiles >= 48 px sans changer la mise en page : zone de toucher étendue */
+header button,
+header a,
+footer a,
+aside a {
+  position: relative;
+}
+header button::after,
+header a::after,
+footer a::after,
+aside a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 48px);
+  height: max(100%, 48px);
+  transform: translate(-50%, -50%);
+}

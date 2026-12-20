@@ -124,7 +124,7 @@ export default function App() {
               <p className="vcg-scale-xs leading-relaxed">
                 <strong className="text-slate-900 dark:text-white">Valentin Richaud</strong> (amateur indépendant, hors académie) · travail exploratoire assisté par IA,{' '}
                 <strong className="text-slate-900 dark:text-white">non relu par les pairs</strong>,{' '}
-                <strong className="text-slate-900 dark:text-white">aucune découverte revendiquée</strong>. Compagnon visuel et pédagogique distinct des scripts d&apos;audit Python/C reproductibles (
+                <strong className="text-slate-900 dark:text-white">aucun résultat nouveau revendiqué</strong>. Compagnon visuel et pédagogique distinct des scripts d&apos;audit Python/C reproductibles (
                 <span className="font-mono">115/115 pytest</span>, 2 CI vertes sur <span className="font-mono">main</span>, tests gelés V41 intacts).
               </p>
             </div>

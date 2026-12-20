@@ -979,7 +979,7 @@ export const GLOSSARY_ITEMS: GlossaryItem[] = [
     publicDef:
       "Score de comparaison bayésienne entre deux modèles qui pénalise automatiquement la complexité inutile. Dans la Note V44, un nombre négatif favorise le halo de matière noire, un nombre positif favorise μ2D.",
     techDef:
-      'Différence de déviance d’évidence bayésienne marginale (-2 ln Z_modèle - (-2 ln Z_μ2D)), équivalent à -2 ln B où B est le facteur de Bayes. Convention V44 : < 0 faveur halo, > 0 faveur μ2D, évalué avec IC95 par bootstrap.',
+      'Différence de déviance d’évidence bayésienne marginale (-2 ln Z_modèle - (-2 ln Z_μ2D)), équivalent à -2 ln B où B est le facteur de Bayes. Convention V44 : < 0 faveur halo, > 0 faveur μ2D, IC95 issus de l’échantillonnage.',
   },
   {
     term: 'Bruit radial corrélé',

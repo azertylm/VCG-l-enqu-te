@@ -1,6 +1,5 @@
 {
   "name": "VCG — L'Enquête en Clair (V37–V45)",
   "description": "Compagnon interactif de vulgarisation rigoureuse et d'exploration transparente du projet de recherche indépendante VCG (Journal des Preuves V37 à V45).",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "requestFramePermissions": []
 }
